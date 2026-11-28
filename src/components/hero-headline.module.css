@@ -1,36 +1,43 @@
-/* Hidden letters retain their width so the heading and buttons never jump. */
-.headline .word {
-  white-space: nowrap;
+.headline .phraseSlot {
+  display: grid;
+  margin-block: .08em;
 }
 
-.letter {
-  position: relative;
-  animation: type-letter 1ms step-end var(--typing-delay) both;
+/* Reserve the tallest phrase at every screen size to keep the layout steady. */
+.sizingText, .typedText {
+  grid-area: 1 / 1;
+  padding-right: .18em;
 }
+.sizingText { visibility: hidden; }
+.typedText { min-width: 0; }
+.ending { display: block; font-size: .76em; line-height: 1.3; }
 
-.letter::after {
-  content: "";
-  position: absolute;
-  right: -.035em;
-  top: .12em;
-  width: 2px;
+.cursor {
+  display: inline-block;
+  width: 3px;
   height: .85em;
+  margin-left: .05em;
+  margin-right: -.12em;
+  vertical-align: -.02em;
   border-radius: 2px;
   background: var(--blue);
-  animation: typing-cursor 48ms step-end var(--typing-delay) both;
+  animation: blink 1s step-end infinite;
 }
-
-@keyframes type-letter {
-  from { visibility: hidden; }
-  to { visibility: visible; }
+.paused { animation: none; opacity: .45; }
+.motionControl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
 }
+.motionControl:hover { color: var(--blue); }
 
-@keyframes typing-cursor {
-  from { opacity: 1; }
-  to { opacity: 0; }
-}
-
+@keyframes blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .letter { animation: none; visibility: visible; }
-  .letter::after { display: none; animation: none; }
+  .cursor, .motionControl { display: none; }
 }
