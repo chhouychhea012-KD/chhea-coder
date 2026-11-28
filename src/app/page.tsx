@@ -6,6 +6,7 @@ import { ArrowDown, ArrowUpRight, BriefcaseBusiness, CalendarDays, ChevronRight,
 import { ContactPanel } from "@/components/contact-panel";
 import { ProjectExplorer } from "@/components/project-explorer";
 import { SkillBadge } from "@/components/skill-badge";
+import { HeroHeadline } from "@/components/hero-headline";
 import { education, experiences, languages, profile, projects, skillGroups, text, ui, values, workshops } from "@/data/portfolio";
 import { useLanguage } from "@/components/language-provider";
 import { sectionHref, type PortfolioSection } from "@/lib/routes";
@@ -28,7 +29,7 @@ export default function HomePage({ section = "home" }: { section?: PortfolioSect
         <div className="hero-copy">
           <div className="hero-availability"><span className="pulse-dot" /> {t(profile.title)} <span className="separator">/</span> {language === "en" ? "Based in Cambodia" : "នៅកម្ពុជា"}</div>
           <div className="hero-mini">{ui(language, "HELLO, I’M", "សួស្តី ខ្ញុំឈ្មោះ")} <span>{language === "en" ? "CHHEA CODER / CHHEA CHHOUY" : "CHHEA CODER / ឈយ ឈា"}</span></div>
-          <h1>{language === "en" ? <>I build <span className="gradient-text">useful digital products</span> with clarity &amp; care</> : <>ខ្ញុំបង្កើត <span className="gradient-text">ផលិតផលឌីជីថលមានប្រយោជន៍</span> ដោយយកចិត្តទុកដាក់</>}<span className="period">.</span></h1>
+          <HeroHeadline language={language} />
           <p className="hero-description">{t(profile.tagline)}</p>
           <div className="hero-actions">
             <Link href={sectionHref("projects", language)} className="button button-primary">{language === "en" ? "Explore My Work" : "មើលគម្រោង"} <ArrowUpRight size={18} aria-hidden="true" /></Link>
