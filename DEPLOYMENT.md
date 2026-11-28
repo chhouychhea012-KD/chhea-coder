@@ -2,6 +2,10 @@
 
 This repository is a Next.js 16 application. It must run as a Node.js service behind Nginx; it is not a static HTML site.
 
+The Telegram contact inbox requires Node 22.13+ or 24+, a single Node instance and persistent SQLite storage. Follow [TELEGRAM_SETUP.md](./TELEGRAM_SETUP.md) to configure and verify it. Without configuration, the contact page offers email instead.
+
+The email form supports both the visitor's own email app and direct website sending. Enable `EMAIL_ENABLED=true` with private SMTP credentials for website sending; email-app options work without SMTP. See [EMAIL_SETUP.md](./EMAIL_SETUP.md).
+
 ## 1. DNS and AWS prerequisites
 
 The Hostinger DNS records should be:
