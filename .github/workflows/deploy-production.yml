@@ -86,17 +86,27 @@ jobs:
           VERIFY_PUBLIC: ${{ vars.VERIFY_PUBLIC }}
         run: |
           set -Eeuo pipefail
-          [[ "$DEPLOY_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]]
-          [[ "$DEPLOY_USER" =~ ^[a-z_][a-z0-9_-]*$ ]]
-          [[ "$RELEASE_ID" =~ ^[a-f0-9]{40}-[0-9]+-[0-9]+$ ]]
-          test -n "$DEPLOY_SSH_KEY"
-          test -n "$DEPLOY_KNOWN_HOSTS"
+          fail() { echo "::error::$1"; exit 1; }
+          missing=0
+          for name in DEPLOY_HOST DEPLOY_USER DEPLOY_SSH_KEY DEPLOY_KNOWN_HOSTS; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "::error::$name is empty. Add it under Settings > Environments > production > Environment secrets (not Variables)."
+              missing=1
+            fi
+          done
+          [[ "$missing" == 0 ]] || exit 1
+          [[ "$DEPLOY_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]] || fail 'DEPLOY_HOST must contain only the server IP or hostname, without https://, a port, spaces or line breaks.'
+          [[ "$DEPLOY_USER" =~ ^[a-z_][a-z0-9_-]*$ ]] || fail 'DEPLOY_USER is invalid. Use chhea-deploy without spaces or line breaks.'
+          [[ "${RELEASE_ID:-}" =~ ^[a-f0-9]{40}-[0-9]+-[0-9]+$ ]] || fail 'Build release ID is missing or invalid. Check the build job outputs and any skipped-output warning; then re-run all jobs.'
           ssh_dir=$(mktemp -d)
           trap 'rm -rf -- "$ssh_dir"' EXIT
           chmod 700 "$ssh_dir"
-          printf '%s\n' "$DEPLOY_SSH_KEY" > "$ssh_dir/key"
-          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          printf '%s\n' "$DEPLOY_SSH_KEY" | tr -d '\r' > "$ssh_dir/key"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" | tr -d '\r' > "$ssh_dir/known_hosts"
           chmod 600 "$ssh_dir/key" "$ssh_dir/known_hosts"
+          ssh-keygen -y -P '' -f "$ssh_dir/key" >/dev/null 2>&1 || fail 'DEPLOY_SSH_KEY must be the complete, valid private key with an empty passphrase. Do not use the .pub file.'
+          ssh-keygen -F "$DEPLOY_HOST" -f "$ssh_dir/known_hosts" >/dev/null 2>&1 || fail 'DEPLOY_KNOWN_HOSTS has no entry matching DEPLOY_HOST. Use the verified full known-hosts line, not only its fingerprint.'
+          echo 'Deployment configuration validated. Connecting to the production server.'
           opts=(-i "$ssh_dir/key" -o "UserKnownHostsFile=$ssh_dir/known_hosts" -o StrictHostKeyChecking=yes -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=15)
           release="/var/www/html/chheacoder/releases/$RELEASE_ID"
           # Never overwrite a release, including on a deploy-job-only rerun.
