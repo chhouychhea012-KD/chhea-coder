@@ -5,3 +5,5 @@ out
 !.env.example
 *.tsbuildinfo
 .data/
+release/
+release.tar.gz

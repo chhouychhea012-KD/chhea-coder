@@ -1,5 +1,9 @@
 # Production deployment: chheacoder.pro
 
+For automatic GitHub Actions releases, follow [CI_CD_SETUP.md](./CI_CD_SETUP.md).
+That guide replaces the manual update procedure below after migration and preserves
+Telegram, SMTP, SQLite, and the production IPv4 settings.
+
 This repository is a Next.js 16 application. It must run as a Node.js service behind Nginx; it is not a static HTML site.
 
 The Telegram contact inbox requires Node 22.13+ or 24+, a single Node instance and persistent SQLite storage. Follow [TELEGRAM_SETUP.md](./TELEGRAM_SETUP.md) to configure and verify it. Without configuration, the contact page offers email instead.

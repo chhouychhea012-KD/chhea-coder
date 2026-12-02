@@ -1,0 +1,111 @@
+name: Build and deploy ChheaCoder
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chheacoder-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      release_id: ${{ steps.release.outputs.id }}
+    env:
+      NEXT_PUBLIC_SITE_URL: https://chheacoder.pro
+      NEXT_TELEMETRY_DISABLED: "1"
+      CHAT_ENABLED: "false"
+      EMAIL_ENABLED: "false"
+      DEPLOYMENT_VERSION: ${{ github.sha }}
+      RELEASE_ID: ${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - id: release
+        run: echo "id=$RELEASE_ID" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: bash -n scripts/activate-release.sh
+      - run: npm run lint
+      - run: npm run test:chat
+      # Fresh checkouts have no .next/types; generate these before standalone tsc.
+      - run: npx --no-install next typegen
+      - run: npm run typecheck
+      - run: npm run build
+      - run: node scripts/package-release.mjs
+      - name: Smoke test packaged server without messaging credentials
+        shell: bash
+        run: |
+          PORT=3100 HOSTNAME=127.0.0.1 NODE_ENV=production node release/server.js > /tmp/chheacoder-smoke.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          node scripts/verify-release.mjs http://127.0.0.1:3100 "$RELEASE_ID"
+      - name: Package Linux release
+        run: tar -czf release.tar.gz -C release .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chheacoder-release
+          path: release.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    needs: build
+    # Manual runs from another branch must never deploy.
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    runs-on: ${{ vars.DEPLOY_RUNNER || 'ubuntu-24.04' }}
+    environment: production
+    timeout-minutes: 15
+    concurrency:
+      group: chheacoder-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: chheacoder-release
+      - name: Upload and activate
+        shell: bash
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          RELEASE_ID: ${{ needs.build.outputs.release_id }}
+          VERIFY_PUBLIC: ${{ vars.VERIFY_PUBLIC }}
+        run: |
+          set -Eeuo pipefail
+          [[ "$DEPLOY_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]]
+          [[ "$DEPLOY_USER" =~ ^[a-z_][a-z0-9_-]*$ ]]
+          [[ "$RELEASE_ID" =~ ^[a-f0-9]{40}-[0-9]+-[0-9]+$ ]]
+          test -n "$DEPLOY_SSH_KEY"
+          test -n "$DEPLOY_KNOWN_HOSTS"
+          ssh_dir=$(mktemp -d)
+          trap 'rm -rf -- "$ssh_dir"' EXIT
+          chmod 700 "$ssh_dir"
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$ssh_dir/key"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          chmod 600 "$ssh_dir/key" "$ssh_dir/known_hosts"
+          opts=(-i "$ssh_dir/key" -o "UserKnownHostsFile=$ssh_dir/known_hosts" -o StrictHostKeyChecking=yes -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=15)
+          release="/var/www/html/chheacoder/releases/$RELEASE_ID"
+          # Never overwrite a release, including on a deploy-job-only rerun.
+          ssh "${opts[@]}" "$DEPLOY_USER@$DEPLOY_HOST" "umask 077; mkdir '$release'" || {
+            echo 'Could not create release directory. If it already exists, use Re-run all jobs for a fresh release ID.'
+            exit 1
+          }
+          scp "${opts[@]}" release.tar.gz "$DEPLOY_USER@$DEPLOY_HOST:$release/release.tar.gz"
+          verify=''
+          if [[ "$VERIFY_PUBLIC" == 'true' ]]; then verify='verify-public'; fi
+          ssh "${opts[@]}" "$DEPLOY_USER@$DEPLOY_HOST" \
+            "set -e; umask 077; tar -xzf '$release/release.tar.gz' -C '$release'; bash '$release/activate-release.sh' '$RELEASE_ID' '$verify'"
