@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         title: text(project.title, "en"),
         description: text(project.description, "en"),
         keywords: project.technologies,
-        alternates: { canonical: `/projects/${project.slug}` },
+        alternates: { canonical: `/projects/${project.slug}`, languages: { "en-US": `/projects/${project.slug}`, "km-KH": `/projects/${project.slug}/km` } },
         openGraph: {
           title: text(project.title, "en"),
           description: text(project.description, "en"),

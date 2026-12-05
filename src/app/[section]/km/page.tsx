@@ -5,7 +5,7 @@ import { isPortfolioSection, portfolioSections } from "@/lib/routes";
 type Props = { params: Promise<{ section: string }> };
 
 export function generateStaticParams() {
-  return portfolioSections.map((section) => ({ section }));
+  return portfolioSections.filter(section => section !== "projects").map((section) => ({ section }));
 }
 
 export default async function KhmerPortfolioSectionPage({ params }: Props) {

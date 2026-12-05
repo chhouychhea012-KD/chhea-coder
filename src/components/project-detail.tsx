@@ -1,40 +1,46 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, BriefcaseBusiness, CheckCircle2, Github, LockKeyhole } from "lucide-react";
-import { SkillBadge } from "@/components/skill-badge";
-import { useLanguage } from "@/components/language-provider";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Github, LockKeyhole } from "lucide-react";
+import { SkillBadge } from "./skill-badge";
+import { ProjectVisual } from "./project-visual";
+import { useLanguage } from "./language-provider";
 import { text, ui, type Project } from "@/data/portfolio";
 import { projectHref, sectionHref } from "@/lib/routes";
+import styles from "./projects.module.css";
 
-function InfoSection({ label, heading, description }: { label: string; heading: string; description: string }) {
-  return <article className="case-text-block"><span className="case-kicker">{label}</span><h2>{heading}</h2><p>{description}</p></article>;
-}
-
-export function ProjectDetail({ project, nextProject, index }: { project: Project; nextProject: Project; index: number }) {
+export function ProjectDetail({ project, nextProject }: { project: Project; nextProject: Project; index: number }) {
   const { language } = useLanguage();
   const t = (value: { en: string; km: string }) => text(value, language);
-  const category = project.category === "Professional" ? ui(language, "Professional", "វិជ្ជាជីវៈ") : project.category === "Web Applications" ? ui(language, "Web Applications", "កម្មវិធីវេប") : ui(language, "Automation", "ស្វ័យប្រវត្តិកម្ម");
-  const projectContext = project.context ? t(project.context) : ui(language, "Personal / School Project", "គម្រោងផ្ទាល់ខ្លួន / គម្រោងសិក្សា");
-  const role = project.role ? t(project.role) : ui(language, "Developer", "អ្នកអភិវឌ្ឍន៍");
-  const period = project.period ? t(project.period) : ui(language, "Not specified", "មិនបានបញ្ជាក់");
+  const category = ui(language, project.category, project.category === "Professional" ? "វិជ្ជាជីវៈ" : project.category === "Web Applications" ? "កម្មវិធីវេប" : "ស្វ័យប្រវត្តិកម្ម");
+  const links = [["overview", "Overview", "ទិដ្ឋភាពទូទៅ"], ["features", "Features", "មុខងារ"], ["contribution", "My contribution", "ការរួមចំណែក"], ["technology", "Technology", "បច្ចេកវិទ្យា"]];
 
-  return <main id="main-content"><article className="case-page">
-    <section className="case-hero"><div className="container">
-      <Link className="back-link" href={sectionHref("projects", language)}><ArrowLeft size={17} /> {ui(language, "All projects", "គម្រោងទាំងអស់")}</Link>
-      <div className="case-hero-copy"><div className="eyebrow"><span className="eyebrow-dash" />{ui(language, "PROJECT", "គម្រោង")} / {project.number} <span className="case-dot">•</span> {category}</div>
-        <h1>{t(project.title)}<span className="period">.</span></h1><p>{t(project.description)}</p>
-      </div><div className="case-meta-grid"><div><span>{ui(language, "PROJECT CONTEXT", "បរិបទគម្រោង")}</span><strong>{projectContext}</strong></div><div><span>{ui(language, "MY ROLE", "តួនាទីរបស់ខ្ញុំ")}</span><strong>{role}</strong></div><div><span>{ui(language, "PERIOD", "រយៈពេល")}</span><strong>{period}</strong></div><div><span>{ui(language, "TECHNOLOGIES", "បច្ចេកវិទ្យា")}</span><strong>{project.technologies.length} {ui(language, "tools", "ឧបករណ៍")}</strong></div></div>
-    </div></section>
-    <section className="container case-visual-section"><div className={"case-visual project-" + project.accent}><div className="case-visual-grid" aria-hidden="true"/><div className="case-visual-inner"><div className="case-visual-top"><i/><i/><i/><span>{t(project.title).toUpperCase()} / {ui(language, "PORTFOLIO VIEW", "ទិដ្ឋភាពផលប័ត្រ").toUpperCase()}</span></div><div className="case-visual-content"><div className="case-sidebar"/><div className="case-widgets"><div/><div/><div/><div/></div></div></div><span className="case-art-label">{ui(language, "PROJECT", "គម្រោង")} / {String(index + 1).padStart(2,"0")}</span></div>
-      {project.confidentialityNote && <p className="case-confidential"><LockKeyhole size={15}/> {t(project.confidentialityNote)}</p>}
-    </section>
-    <section className="case-details container"><div className="case-details-left">
-      <InfoSection label={ui(language, "01 / THE CHALLENGE", "០១ / បញ្ហាប្រឈម")} heading={ui(language, "Understanding the problem", "ការយល់ដឹងអំពីបញ្ហា")} description={t(project.challenge)}/>
-      <InfoSection label={ui(language, "02 / THE APPROACH", "០២ / វិធីសាស្ត្រ")} heading={ui(language, "How I approached it", "វិធីសាស្ត្រដែលខ្ញុំបានអនុវត្ត")} description={t(project.solution)}/>
-      <div className="case-features"><span className="case-kicker">{ui(language, "03 / CORE FEATURES", "០៣ / មុខងារសំខាន់ៗ")}</span><h2>{ui(language, "What the project includes", "អ្វីខ្លះដែលមានក្នុងគម្រោង")}</h2><div className="feature-list">{project.features[language].map(f => <div key={f}><CheckCircle2 size={18}/><span>{f}</span></div>)}</div></div>
-      <div className="case-features"><span className="case-kicker">{ui(language, "04 / MY CONTRIBUTION", "០៤ / ការរួមចំណែករបស់ខ្ញុំ")}</span><h2>{ui(language, "My responsibilities", "ទំនួលខុសត្រូវរបស់ខ្ញុំ")}</h2><div className="feature-list">{project.responsibilities[language].map(f => <div key={f}><BriefcaseBusiness size={18}/><span>{f}</span></div>)}</div></div>
-    </div><aside className="case-details-aside"><h3>{ui(language, "Built with", "បង្កើតដោយប្រើ")}</h3><div className="case-stack">{project.technologies.map(t=><span key={t}><SkillBadge name={t}/>{t}</span>)}</div><div className="case-external">{project.repoUrl && <a className="button button-primary" href={project.repoUrl} target="_blank" rel="noopener noreferrer"><Github size={17}/> {ui(language, "View repository", "មើលឃ្លាំងកូដ")} <ArrowUpRight size={17}/></a>}{project.liveUrl && <a className="button button-secondary" href={project.liveUrl} target="_blank" rel="noopener noreferrer">{ui(language, "Visit live project", "មើលគម្រោងផ្ទាល់")} <ArrowUpRight size={17}/></a>}{!project.repoUrl && !project.liveUrl && <p>{ui(language, "Public source code or live demo is not available for this project.", "មិនមានកូដប្រភពសាធារណៈ ឬ Demo ផ្ទាល់សម្រាប់គម្រោងនេះទេ។")}</p>}</div></aside></section>
-    <section className="case-next"><div className="container case-next-inner"><div><span>{ui(language, "UP NEXT", "បន្ទាប់ទៀត")}</span><h2>{t(nextProject.title)}</h2></div><Link href={projectHref(nextProject.slug, language)} className="round-next" aria-label={ui(language, "View", "មើល") + " " + t(nextProject.title)}><ArrowRight size={26}/></Link></div></section>
+  return <main id="main-content" className={styles.detailPage}><article className="container">
+    <div className={styles.breadcrumb}><Link href={sectionHref("projects", language)}><ArrowLeft size={16} aria-hidden="true" />{ui(language, "All projects", "គម្រោងទាំងអស់")}</Link><span>{ui(language, "PROJECT", "គម្រោង")} {project.number}</span></div>
+    <header className={styles.detailHero}>
+      <div><span className={styles.kicker}>{category}</span><h1>{t(project.title)}<span>.</span></h1><p>{t(project.description)}</p>
+        {(project.liveUrl || project.repoUrl) && <div className={styles.heroActions}>{project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">{ui(language, "Visit live project", "មើលគម្រោងផ្ទាល់")}<ArrowUpRight size={16} aria-hidden="true" /></a>}{project.repoUrl && <a href={project.repoUrl} target="_blank" rel="noopener noreferrer"><Github size={16} aria-hidden="true" />{ui(language, "View repository", "មើលឃ្លាំងកូដ")}</a>}</div>}
+      </div>
+      <dl className={styles.facts}>
+        <div><dt>{ui(language, "Project context", "បរិបទគម្រោង")}</dt><dd>{project.context ? t(project.context) : ui(language, "Personal / school project", "គម្រោងផ្ទាល់ខ្លួន / សិក្សា")}</dd></div>
+        <div><dt>{ui(language, "My role", "តួនាទីរបស់ខ្ញុំ")}</dt><dd>{project.role ? t(project.role) : ui(language, "Developer", "អ្នកអភិវឌ្ឍន៍")}</dd></div>
+        {project.period && <div><dt>{ui(language, "Period", "រយៈពេល")}</dt><dd>{t(project.period)}</dd></div>}
+        <div><dt>{ui(language, "Technology stack", "បច្ចេកវិទ្យាប្រើប្រាស់")}</dt><dd><a href="#technology">{project.technologies.length} {ui(language, "technologies", "បច្ចេកវិទ្យា")}<ArrowUpRight size={14} aria-hidden="true" /></a></dd></div>
+      </dl>
+    </header>
+    <nav className={styles.sectionNav} aria-label={ui(language, "Project sections", "ផ្នែកគម្រោង")}>{links.map(([id, en, km], index) => <a key={id} href={`#${id}`}><span>0{index + 1}</span>{ui(language, en, km)}</a>)}</nav>
+    <div className={styles.detailLayout}>
+      <div className={styles.story}>
+        <section id="overview" className={styles.storySection} aria-labelledby="overview-title"><div className={styles.sectionHeading}><span className={styles.kicker}>{ui(language, "01 / OVERVIEW", "០១ / ទិដ្ឋភាពទូទៅ")}</span><h2 id="overview-title">{ui(language, "The problem. The approach.", "បញ្ហា និងវិធីសាស្ត្រ។")}</h2></div><div className={styles.overviewText}><div><h3>{ui(language, "The challenge", "បញ្ហាប្រឈម")}</h3><p>{t(project.challenge)}</p></div><div><h3>{ui(language, "How I approached it", "វិធីសាស្ត្ររបស់ខ្ញុំ")}</h3><p>{t(project.solution)}</p></div></div><ProjectVisual project={project} language={language} detail />
+          {project.confidentialityNote && <p className={styles.confidential}><LockKeyhole size={14} aria-hidden="true" />{t(project.confidentialityNote)}</p>}
+        </section>
+        <section id="features" className={styles.storySection} aria-labelledby="features-title"><div className={styles.sectionHeading}><span className={styles.kicker}>{ui(language, "02 / CORE FEATURES", "០២ / មុខងារសំខាន់ៗ")}</span><h2 id="features-title">{ui(language, "What it brings together", "មុខងារដែលភ្ជាប់គ្នា")}</h2></div><ol className={styles.features}>{project.features[language].map((feature, index) => <li key={feature}><span>{String(index + 1).padStart(2, "0")}</span><h3>{feature}</h3></li>)}</ol></section>
+        <section id="contribution" className={styles.storySection} aria-labelledby="contribution-title"><div className={styles.sectionHeading}><span className={styles.kicker}>{ui(language, "03 / MY CONTRIBUTION", "០៣ / ការរួមចំណែក")}</span><h2 id="contribution-title">{ui(language, "Where I contributed", "ការងារដែលខ្ញុំបានរួមចំណែក")}</h2></div><ul className={styles.contributions}>{project.responsibilities[language].map(item => <li key={item}><span><Check size={15} aria-hidden="true" /></span><p>{item}</p></li>)}</ul></section>
+      </div>
+      <aside id="technology" className={styles.stackAside} aria-labelledby="technology-title"><span className={styles.kicker}>{ui(language, "04 / TECHNOLOGY", "០៤ / បច្ចេកវិទ្យា")}</span><h2 id="technology-title">{ui(language, "Built with", "បង្កើតដោយប្រើ")}</h2><p>{ui(language, "The tools behind this project.", "ឧបករណ៍ដែលប្រើក្នុងគម្រោងនេះ។")}</p><ul className={styles.stackList}>{project.technologies.map(tech => <li key={tech}><SkillBadge name={tech} /><span>{tech}</span></li>)}</ul>
+        <div className={styles.resources}><h3>{ui(language, "Explore further", "ស្វែងយល់បន្ថែម")}</h3>{project.repoUrl && <a href={project.repoUrl} target="_blank" rel="noopener noreferrer"><Github size={15} aria-hidden="true" />{ui(language, "Source code", "កូដប្រភព")}<ArrowUpRight size={15} aria-hidden="true" /></a>}{project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">{ui(language, "Live website", "វេបសាយផ្ទាល់")}<ArrowUpRight size={15} aria-hidden="true" /></a>}{!project.repoUrl && !project.liveUrl && <p>{ui(language, "This project is documented here; a public demo or repository is not available.", "គម្រោងនេះត្រូវបានបង្ហាញនៅទីនេះ។ មិនមាន Demo ឬឃ្លាំងកូដសាធារណៈទេ។")}</p>}<Link href={sectionHref("contact", language)}>{ui(language, "Discuss a similar project", "ពិភាក្សាគម្រោងស្រដៀងគ្នា")}<ArrowUpRight size={15} aria-hidden="true" /></Link></div>
+      </aside>
+    </div>
+    <footer className={styles.nextFooter}><Link href={sectionHref("projects", language)} className={styles.allProjects}><ArrowLeft size={15} aria-hidden="true" />{ui(language, "Back to all projects", "ត្រឡប់ទៅគម្រោងទាំងអស់")}</Link><Link href={projectHref(nextProject.slug, language)} className={styles.nextProject}><div><span className={styles.kicker}>{ui(language, "NEXT PROJECT", "គម្រោងបន្ទាប់")} / {nextProject.number}</span><h2>{t(nextProject.title)}</h2><p>{t(nextProject.description)}</p></div><span className={styles.nextArrow}><ArrowRight size={23} aria-hidden="true" /></span></Link></footer>
   </article></main>;
 }
