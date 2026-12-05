@@ -2,12 +2,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect } from "react";
-import { ArrowDown, ArrowUpRight, BriefcaseBusiness, CalendarDays, ChevronRight, Code2, Database, Download, Github, GraduationCap, Linkedin, MapPin, ServerCog, Sparkles, Terminal, Workflow, Zap } from "lucide-react";
+import { ArrowDown, ArrowUpRight, BriefcaseBusiness, CalendarDays, ChevronRight, Code2, Download, Github, GraduationCap, Linkedin, MapPin, Sparkles, Terminal, Workflow, Zap } from "lucide-react";
 import { ContactPanel } from "@/components/contact-panel";
 import { ProjectExplorer } from "@/components/project-explorer";
 import { SkillBadge } from "@/components/skill-badge";
+import { SkillsOverview } from "@/components/skills-overview";
 import { HeroHeadline } from "@/components/hero-headline";
-import { education, experiences, languages, profile, projects, skillGroups, text, ui, values, workshops } from "@/data/portfolio";
+import { education, experiences, languages, profile, projects, text, ui, values, workshops } from "@/data/portfolio";
 import { useLanguage } from "@/components/language-provider";
 import { sectionHref, type PortfolioSection } from "@/lib/routes";
 
@@ -65,8 +66,7 @@ export default function HomePage({ section = "home" }: { section?: PortfolioSect
 
     <section id="skills" className="section skills-section"><div className="container">
       <SectionIntro eyebrow={ui(language, "02 / EXPERTISE", "០២ / ជំនាញឯកទេស")} title={ui(language, "Tools I use to make things happen.", "ឧបករណ៍ដែលខ្ញុំប្រើដើម្បីបង្កើតលទ្ធផល។")} subtitle={ui(language, "My technical experience comes from professional work, hands-on school projects, and independent learning.", "បទពិសោធន៍បច្ចេកទេសរបស់ខ្ញុំបានមកពីការងារវិជ្ជាជីវៈ គម្រោងសិក្សាអនុវត្តផ្ទាល់ និងការរៀនដោយខ្លួនឯង។")} />
-      <div className="skills-grid">{skillGroups.map(group => <article className="skill-card" key={group.number}><div className="skill-card-heading"><span className="skill-icon">{group.number === "01" ? <Code2 size={21} /> : group.number === "02" ? <ServerCog size={21} /> : group.number === "03" ? <Database size={21} /> : <Workflow size={21} />}</span><span className="skill-number">{group.number}</span></div><h3>{t(group.title)}</h3><p>{t(group.description)}</p><div className="skill-tags">{group.items.map(item => <span key={item}><SkillBadge name={item} />{item}</span>)}</div></article>)}</div>
-      <p className="section-note">{ui(language, "Selected skills from my CV — grouped by experience area rather than arbitrary proficiency scores.", "ជំនាញដែលបានជ្រើសរើសពី CV របស់ខ្ញុំ និងរៀបចំតាមផ្នែកបទពិសោធន៍ ជំនួសឱ្យការដាក់ពិន្ទុកម្រិតជំនាញ។")}</p>
+      <SkillsOverview language={language} />
     </div></section>
 
     <section id="projects" className="section projects-section"><div className="container">

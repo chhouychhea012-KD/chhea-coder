@@ -1,0 +1,63 @@
+.overview { --connector: color-mix(in srgb, var(--blue) 45%, var(--line)); }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--muted); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; transition: color .2s, background .2s, border-color .2s; }
+.filter:hover { color: var(--text); border-color: var(--blue); }
+.filter[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: var(--bg); }
+.filter:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.summary { margin: 0; color: var(--muted); font-size: 12px; }
+.diagram { padding: 42px 0 48px; }
+.diagram + .diagram { border-top: 1px solid var(--line); }
+.root { position: relative; width: min(100%, 360px); margin-inline: auto; padding-bottom: 4px; text-align: center; }
+.rootSymbol { position: relative; display: inline-flex; color: var(--blue); }
+.rootSymbol span { position: absolute; top: 0; left: calc(100% + 12px); font-size: 10px; font-weight: 600; }
+.root h3 { margin: 10px 0 5px; font-size: 22px; font-weight: 600; line-height: 1.5; letter-spacing: -.02em; }
+.root p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.root::after { content: ""; position: absolute; top: 100%; left: 50%; height: 29px; border-left: 1px solid var(--connector); }
+.branches { position: relative; display: grid; grid-template-columns: repeat(var(--branch-count), minmax(0, 1fr)); gap: 24px; margin: 56px 0 0; padding: 0; list-style: none; }
+.branches::before { content: ""; position: absolute; top: -28px; left: calc((100% + 24px) / (2 * var(--branch-count))); right: calc((100% + 24px) / (2 * var(--branch-count))); border-top: 1px solid var(--connector); }
+.branch { position: relative; min-width: 0; padding: 14px 8px 0; text-align: center; }
+.branch h4 { margin: 0 0 24px; font-size: 13px; font-weight: 600; line-height: 1.7; }
+.branch::before { content: ""; position: absolute; left: 50%; top: -28px; height: 28px; border-left: 1px solid var(--connector); }
+.branch:first-child::before { width: 12px; border-top: 1px solid var(--connector); border-top-left-radius: 12px; }
+.branch:last-child::before { left: auto; right: calc(50% - 1px); width: 12px; border-left: 0; border-top: 1px solid var(--connector); border-right: 1px solid var(--connector); border-top-right-radius: 12px; }
+.branch:only-child::before { left: 50%; right: auto; width: 0; border: 0; border-left: 1px solid var(--connector); border-radius: 0; }
+.branches:has(> :only-child)::before { display: none; }
+.branch::after { content: ""; position: absolute; left: calc(50% - 3px); top: -3px; width: 7px; height: 7px; border: 1px solid var(--connector); border-radius: 50%; background: var(--bg); }
+.technologies { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 14px; margin: 0; padding: 0; list-style: none; }
+.technology { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 76px; }
+.technology :global(.skill-badge-icon) { width: 30px; height: 30px; flex: none; transition: transform .2s; }
+.technology span { color: var(--muted); font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+.technology:hover :global(.skill-badge-icon) { transform: translateY(-3px); }
+
+/* A side rail keeps the relationships readable on smaller screens. */
+@media (max-width: 900px) {
+  .diagram { padding: 32px 0; }
+  .root { margin-left: 0; text-align: left; }
+  .root::after { left: 14px; }
+  .branches { grid-template-columns: 1fr; gap: 24px; margin-top: 28px; padding-left: 48px; }
+  .branches::before { display: none; }
+  .branch { padding: 18px 0 10px; text-align: left; }
+  .branch h4 { margin-bottom: 20px; }
+  .branch::before, .branch:first-child::before, .branch:last-child::before, .branch:only-child::before { top: -24px; bottom: 0; left: -34px; right: auto; width: 34px; height: auto; border: 0; border-left: 1px solid var(--connector); border-radius: 0; }
+  .branch:first-child::before { top: 0; }
+  .branch:last-child::before { bottom: auto; height: 54px; }
+  .branch:only-child::before { top: 0; height: 30px; }
+  .branch::after { top: 30px; left: -34px; width: 26px; height: 0; border: 0; border-top: 1px solid var(--connector); border-radius: 0; background: none; }
+  .technologies { justify-content: flex-start; gap: 20px 16px; }
+}
+@media (max-width: 480px) {
+  .toolbar { padding-bottom: 20px; gap: 16px; }
+  .filters { gap: 7px; }
+  .filter { padding: 9px 12px; }
+  .root h3 { font-size: 20px; }
+  .branches { padding-left: 36px; }
+  .branch::before, .branch:first-child::before, .branch:last-child::before, .branch:only-child::before { left: -22px; width: 22px; }
+  .branch::after { left: -22px; width: 16px; }
+  .technology { width: 68px; }
+  .technologies { gap: 20px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .filter, .technology :global(.skill-badge-icon) { transition: none; }
+  .technology:hover :global(.skill-badge-icon) { transform: none; }
+}

@@ -7,17 +7,46 @@ const l = (en: string, km: string): LocalizedText => ({ en, km });
 export type ProjectCategory = "Professional" | "Web Applications" | "Automation";
 export type Accent = "blue" | "purple" | "mint";
 export interface Project { slug: string; number: string; category: ProjectCategory; accent: Accent; featured: boolean; title: LocalizedText; description: LocalizedText; challenge: LocalizedText; solution: LocalizedText; features: Record<Language, string[]>; responsibilities: Record<Language, string[]>; technologies: string[]; role?: LocalizedText; period?: LocalizedText; context?: LocalizedText; confidentialityNote?: LocalizedText; repoUrl?: string; liveUrl?: string; }
-export interface SkillGroup { number: string; title: LocalizedText; description: LocalizedText; items: string[] }
+export type SkillCategory = "frontend" | "backend" | "database" | "devops" | "tools";
+export interface SkillBranch { title: LocalizedText; items: string[]; category?: SkillCategory }
+export interface SkillGroup { number: string; title: LocalizedText; description: LocalizedText; items: string[]; branches?: SkillBranch[] }
 export interface Experience { role: LocalizedText; organization: string; period: LocalizedText; description: LocalizedText; points: Record<Language, string[]>; technologies: string[] }
 export interface Education { credential: LocalizedText; institution: string; period: LocalizedText }
 
 export const profile = { name: "Chhea Chhouy", khmerName: "ឈយ ឈា", mark: "CC.", portraitUrl: "/images/chhea-portrait.jpg", email: "chheadeveloper@gmail.com", resumeUrl: "/resume.pdf", location: "Phnom Penh, Cambodia", socials: [{ label: "GitHub", href: "https://github.com/Chhea012" }, { label: "LinkedIn", href: "https://www.linkedin.com/in/chhea-chhouy-337667374/" }], title: l("Full-Stack Developer", "អ្នកអភិវឌ្ឍន៍ Full-Stack"), tagline: l("Full-Stack Developer creating thoughtful web applications, internal platforms, and practical tools — from interface to deployment.", "អ្នកអភិវឌ្ឍន៍ Full-Stack ដែលបង្កើតកម្មវិធីវេប វេទិកាផ្ទៃក្នុង និងឧបករណ៍ជាក់ស្តែង ចាប់ពីចំណុចប្រទាក់រហូតដល់ការដាក់ឱ្យប្រើប្រាស់។"), about: l("I'm Chhea Chhouy, a Full-Stack Developer passionate about building practical, scalable, and user-friendly web applications that solve real-world problems. I focus on turning ideas into effective software solutions, developing applications that deliver real value, and continuously exploring new technologies to improve my skills and create meaningful digital experiences.", "ខ្ញុំបាទឈ្មោះ ឈយ ឈា ជាអ្នកអភិវឌ្ឍន៍ Full-Stack ដែលស្រឡាញ់ការបង្កើតកម្មវិធីវេបមានប្រសិទ្ធភាព និងងាយស្រួលប្រើប្រាស់។ ខ្ញុំចូលចិត្តរៀនបច្ចេកវិទ្យាថ្មីៗ អភិវឌ្ឍគម្រោងជាក់ស្តែង និងបន្តពង្រឹងជំនាញដើម្បីបង្កើតដំណោះស្រាយដែលគួរឱ្យទុកចិត្ត។"), aboutSecondary: l("My work includes CRM, education, internal management platforms, backend APIs, databases, system integration, security, and cloud deployment.", "ការងាររបស់ខ្ញុំរួមមានប្រព័ន្ធ CRM វេទិកាអប់រំ ប្រព័ន្ធគ្រប់គ្រងក្នុងស្ថាប័ន Backend APIs មូលដ្ឋានទិន្នន័យ ការភ្ជាប់ប្រព័ន្ធ សុវត្ថិភាព និងការដាក់ឱ្យប្រើប្រាស់លើ Cloud។") };
 
+const frontendBranches: SkillBranch[] = [
+  { title: l("Frameworks", "ក្របខណ្ឌអភិវឌ្ឍន៍"), items: ["Next.js", "React.js", "Vue.js"] },
+  { title: l("Programming language", "ភាសាសរសេរកម្មវិធី"), items: ["JavaScript"] },
+  { title: l("UI libraries", "បណ្ណាល័យ UI"), items: ["Material UI", "Tailwind CSS", "Bootstrap 5"] },
+  { title: l("Styling & structure", "រចនាប័ទ្ម និងរចនាសម្ព័ន្ធ"), items: ["HTML & CSS", "SASS"] },
+];
+
+
+const backendBranches: SkillBranch[] = [
+  { title: l("Frameworks", "ក្របខណ្ឌអភិវឌ្ឍន៍"), items: ["Java Spring Boot", "Laravel", "Flask"] },
+  { title: l("Runtime & languages", "Runtime និងភាសាកម្មវិធី"), items: ["Node.js", "PHP", "C#", "Python"] },
+  { title: l("API development", "ការអភិវឌ្ឍ API"), items: ["REST APIs"] },
+  { title: l("Identity & security", "អត្តសញ្ញាណ និងសុវត្ថិភាព"), items: ["Keycloak", "OAuth 2.0"] },
+];
+const dataBranches: SkillBranch[] = [
+  { title: l("Relational databases", "មូលដ្ឋានទិន្នន័យទំនាក់ទំនង"), category: "database", items: ["PostgreSQL", "Oracle", "MySQL", "SQLite"] },
+  { title: l("Managed data services", "សេវាគ្រប់គ្រងទិន្នន័យ"), category: "database", items: ["Firebase", "AWS RDS"] },
+  { title: l("Compute & storage", "ការគណនា និងការផ្ទុក"), category: "devops", items: ["AWS EC2", "AWS S3"] },
+  { title: l("Deployment & delivery", "ការដាក់ឱ្យប្រើប្រាស់"), category: "devops", items: ["Linux (Ubuntu)", "Nginx", "Cloudflare"] },
+];
+const toolBranches: SkillBranch[] = [
+  { title: l("Version control", "ការគ្រប់គ្រងកំណែ"), items: ["Git & GitHub"] },
+  { title: l("Development tools", "ឧបករណ៍អភិវឌ្ឍន៍"), items: ["VS Code", "IntelliJ IDEA", "Postman"] },
+  { title: l("Planning & design", "ការរៀបចំផែនការ និងរចនា"), items: ["Jira", "Asana", "Figma"] },
+  { title: l("Reporting & content", "របាយការណ៍ និងមាតិកា"), items: ["Chart.js", "Power BI", "WordPress"] },
+];
+
 export const skillGroups: SkillGroup[] = [
-  { number: "01", title: l("Frontend", "ផ្នែកខាងមុខ"), description: l("Interfaces and user experience", "ចំណុចប្រទាក់ និងបទពិសោធន៍អ្នកប្រើប្រាស់"), items: ["Next.js", "React.js", "Vue.js", "JavaScript", "Material UI", "Tailwind CSS", "Bootstrap 5", "HTML & CSS", "SASS"] },
-  { number: "02", title: l("Backend", "ផ្នែកខាងក្រោយ"), description: l("APIs, applications and secure systems", "APIs កម្មវិធី និងប្រព័ន្ធមានសុវត្ថិភាព"), items: ["Java Spring Boot", "Node.js", "Laravel", "PHP", "C#", "Python", "Flask", "REST APIs", "Keycloak", "OAuth 2.0"] },
-  { number: "03", title: l("Data & Cloud", "ទិន្នន័យ និង Cloud"), description: l("Databases, deployment and services", "មូលដ្ឋានទិន្នន័យ ការដាក់ឱ្យប្រើប្រាស់ និងសេវាកម្ម"), items: ["PostgreSQL", "Oracle", "MySQL", "SQLite", "Firebase", "AWS EC2", "AWS S3", "AWS RDS", "Linux (Ubuntu)", "Cloudflare"] },
-  { number: "04", title: l("Tools & Workflow", "ឧបករណ៍ និងដំណើរការ"), description: l("Collaborative product delivery", "ការបង្កើតផលិតផលដោយសហការ"), items: ["Git & GitHub", "VS Code", "IntelliJ IDEA", "Jira", "Asana", "Postman", "Figma", "Chart.js", "Power BI", "Nginx", "WordPress"] },
+  { number: "01", title: l("Frontend", "ផ្នែកខាងមុខ"), description: l("Interfaces and user experience", "ចំណុចប្រទាក់ និងបទពិសោធន៍អ្នកប្រើប្រាស់"), items: frontendBranches.flatMap(branch => branch.items), branches: frontendBranches },
+  { number: "02", title: l("Backend", "ផ្នែកខាងក្រោយ"), description: l("APIs, applications and secure systems", "APIs កម្មវិធី និងប្រព័ន្ធមានសុវត្ថិភាព"), items: backendBranches.flatMap(branch => branch.items), branches: backendBranches },
+  { number: "03", title: l("Data & Cloud", "ទិន្នន័យ និង Cloud"), description: l("Databases, deployment and services", "មូលដ្ឋានទិន្នន័យ ការដាក់ឱ្យប្រើប្រាស់ និងសេវាកម្ម"), items: dataBranches.flatMap(branch => branch.items), branches: dataBranches },
+  { number: "04", title: l("Tools & Workflow", "ឧបករណ៍ និងដំណើរការ"), description: l("Collaborative product delivery", "ការបង្កើតផលិតផលដោយសហការ"), items: toolBranches.flatMap(branch => branch.items), branches: toolBranches },
 ];
 
 const project = (slug: string, number: string, category: ProjectCategory, accent: Accent, title: LocalizedText, description: LocalizedText, technologies: string[], period?: LocalizedText, role?: LocalizedText, context?: LocalizedText): Project => ({ slug, number, category, accent, featured: number === "01" || number === "02" || number === "03", title, description, technologies, period, role, context, challenge: l("The work required a practical, reliable solution that fits real users and workflows.", "គម្រោងត្រូវការដំណោះស្រាយជាក់ស្តែង ដែលអាចទុកចិត្តបាន និងសមស្របនឹងអ្នកប្រើប្រាស់ និងលំហូរការងារ។"), solution: l("Designed and implemented a focused solution using the listed technologies and collaborative delivery practices.", "បានរចនា និងអនុវត្តដំណោះស្រាយដែលផ្តោតលើតម្រូវការដោយប្រើបច្ចេកវិទ្យាដែលបានរាយ និងការសហការក្នុងការបង្កើត។"), features: { en: ["Practical workflow support", "Clear interface", "Structured data handling", "Deployment-ready implementation"], km: ["គាំទ្រលំហូរការងារជាក់ស្តែង", "ចំណុចប្រទាក់ច្បាស់លាស់", "គ្រប់គ្រងទិន្នន័យមានរចនាសម្ព័ន្ធ", "អនុវត្តរួចរាល់សម្រាប់ដាក់ប្រើ"] }, responsibilities: { en: ["Planning and implementation", "Interface and system development", "Team collaboration"], km: ["ផែនការ និងអនុវត្ត", "អភិវឌ្ឍចំណុចប្រទាក់ និងប្រព័ន្ធ", "សហការក្នុងក្រុម"] } });
