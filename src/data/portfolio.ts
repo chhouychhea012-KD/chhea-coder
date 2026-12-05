@@ -77,10 +77,45 @@ export const projects: Project[] = [
 ];
 
 export const experiences: Experience[] = [
-  { role: l("Full-Stack Developer", "អ្នកអភិវឌ្ឍន៍ Full-Stack"), organization: "KD GLOBAL MANAGEMENT", period: l("Current role", "តួនាទីបច្ចុប្បន្ន"), description: l("Designing, developing, implementing and maintaining scalable business applications and enterprise systems.", "រចនា អភិវឌ្ឍ អនុវត្ត និងថែទាំកម្មវិធីអាជីវកម្ម និងប្រព័ន្ធសហគ្រាសដែលអាចពង្រីកបាន។"), points: { en: ["Built Custom CRM, KD Academy, and KD Vision with workflows, dashboards, user management, and role-based access.", "Developing KD HR OS, KD Branch Management System, KD Commercial Engine, and KD Ecosystem across frontend, backend, APIs, database design, security, and deployment.", "Implemented centralized authentication and Single Sign-On with Keycloak."], km: ["បានបង្កើត Custom CRM, KD Academy និង KD Vision ជាមួយលំហូរការងារ ផ្ទាំងរបាយការណ៍ ការគ្រប់គ្រងអ្នកប្រើប្រាស់ និងសិទ្ធិតាមតួនាទី។", "កំពុងអភិវឌ្ឍ KD HR OS, KD Branch Management System, KD Commercial Engine និង KD Ecosystem លើ Frontend, Backend, APIs មូលដ្ឋានទិន្នន័យ សុវត្ថិភាព និងការដាក់ប្រើ។", "បានអនុវត្តការផ្ទៀងផ្ទាត់អត្តសញ្ញាណកណ្តាល និង Single Sign-On ដោយ Keycloak។"] }, technologies: ["Next.js", "React.js", "Vue.js", "Node.js", "Java Spring Boot", "Laravel", "PHP", "PostgreSQL", "MySQL", "Keycloak", "AWS", "Cloudflare"] },
-  { role: l("Full-Stack Developer Intern", "អ្នកហាត់ការ Full-Stack Developer"), organization: "The NGO Forum on Cambodia", period: l("Internship", "ហាត់ការ"), description: l("Developed and deployed a web-based Service Agreement Management System for consultant agreement workflows.", "បានអភិវឌ្ឍ និងដាក់ឱ្យប្រើប្រាស់ប្រព័ន្ធគ្រប់គ្រងកិច្ចព្រមព្រៀងសេវាកម្មតាមវេបសម្រាប់លំហូរការងារអ្នកប្រឹក្សា។"), points: { en: ["Automated consultant agreement workflows to reduce manual processes and improve efficiency, compliance, and data security.", "Built responsive features with Python, Flask, Django, Bootstrap, CSS, jQuery, and Chart.js.", "Deployed on AWS EC2 Ubuntu and collaborated with Git, GitHub, Jira, and Figma."], km: ["បានធ្វើស្វ័យប្រវត្តិកម្មលំហូរការងារកិច្ចព្រមព្រៀងអ្នកប្រឹក្សា ដើម្បីកាត់បន្ថយការងារដោយដៃ និងបង្កើនប្រសិទ្ធភាព ការអនុលោម និងសុវត្ថិភាពទិន្នន័យ។", "បានបង្កើតមុខងារឆ្លើយតបដោយ Python, Flask, Django, Bootstrap, CSS, jQuery និង Chart.js។", "បានដាក់ឱ្យប្រើលើ AWS EC2 Ubuntu និងសហការដោយ Git, GitHub, Jira និង Figma។"] }, technologies: ["Python", "Flask", "Django", "Bootstrap", "CSS", "jQuery", "Chart.js", "AWS EC2", "Linux (Ubuntu)"] },
+  {
+    role: l("Full-Stack Developer", "អ្នកអភិវឌ្ឍន៍ Full-Stack"), organization: "KD GLOBAL MANAGEMENT",
+    period: l("Current role", "តួនាទីបច្ចុប្បន្ន"),
+    description: l("Designing, integrating and maintaining scalable web applications and enterprise business systems.", "រចនា ភ្ជាប់ និងថែទាំកម្មវិធីវេប និងប្រព័ន្ធអាជីវកម្មសហគ្រាសដែលអាចពង្រីកបាន។"),
+    points: {
+      en: [
+        "Develop and maintain PethHub, HR Peth, KD Branch Management System, KD Academy, Custom CRM and KD Commercial Engine.",
+        "Connect frontend applications, REST APIs, database architectures, workflows, dashboards and role-based access control.",
+        "Integrate enterprise applications through the KD Ecosystem Portal with Keycloak, SSO, OAuth 2.0 and OpenID Connect.",
+        "Collaborate on architecture, API integration, performance, security, testing and deployment."
+      ],
+      km: [
+        "អភិវឌ្ឍ និងថែទាំ PethHub, HR Peth, KD Branch Management System, KD Academy, Custom CRM និង KD Commercial Engine។",
+        "ភ្ជាប់ Frontend, REST APIs, រចនាសម្ព័ន្ធមូលដ្ឋានទិន្នន័យ លំហូរការងារ ផ្ទាំងរបាយការណ៍ និងសិទ្ធិតាមតួនាទី។",
+        "ភ្ជាប់កម្មវិធីសហគ្រាសតាម KD Ecosystem Portal ជាមួយ Keycloak, SSO, OAuth 2.0 និង OpenID Connect។",
+        "សហការលើស្ថាបត្យកម្មប្រព័ន្ធ ការភ្ជាប់ API ប្រសិទ្ធភាព សុវត្ថិភាព ការធ្វើតេស្ត និងការដាក់ប្រើ។"
+      ]
+    },
+    technologies: ["Vue.js", "React.js", "TypeScript", "Material UI", "Java Spring Boot", "Node.js", "Laravel", "PHP", "REST APIs", "PostgreSQL", "MySQL", "Keycloak", "SSO", "OAuth 2.0", "OpenID Connect (OIDC)", "RBAC", "Git", "Linux (Ubuntu)", "Nginx", "AWS", "Cloudflare"]
+  },
+  {
+    role: l("Full-Stack Developer Intern", "អ្នកហាត់ការ Full-Stack Developer"), organization: "The NGO Forum on Cambodia",
+    period: l("Internship", "ហាត់ការ"),
+    description: l("Designed, developed and deployed a Service Agreement Management System for consultant workflows.", "រចនា អភិវឌ្ឍ និងដាក់ឱ្យប្រើប្រព័ន្ធគ្រប់គ្រងកិច្ចព្រមព្រៀងសេវាកម្មសម្រាប់អ្នកប្រឹក្សា។"),
+    points: {
+      en: [
+        "Digitized agreement creation, management, tracking and document processing to reduce manual work.",
+        "Built responsive interfaces and backend functionality with secure data management.",
+        "Deployed on AWS EC2 with Ubuntu Linux, supporting data integrity and system reliability."
+      ],
+      km: [
+        "ធ្វើឌីជីថលលើការបង្កើត គ្រប់គ្រង តាមដានកិច្ចព្រមព្រៀង និងឯកសារ ដើម្បីកាត់បន្ថយការងារដោយដៃ។",
+        "បង្កើតចំណុចប្រទាក់ឆ្លើយតប និងមុខងារ Backend ជាមួយការគ្រប់គ្រងទិន្នន័យមានសុវត្ថិភាព។",
+        "ដាក់ឱ្យប្រើលើ AWS EC2 ជាមួយ Ubuntu Linux ដើម្បីគាំទ្រភាពត្រឹមត្រូវនៃទិន្នន័យ និងភាពជឿទុកចិត្តនៃប្រព័ន្ធ។"
+      ]
+    },
+    technologies: ["Python", "Flask", "Django", "Bootstrap", "HTML", "CSS", "JavaScript", "jQuery", "Chart.js", "Git", "GitHub", "Jira", "Figma", "AWS EC2", "Linux (Ubuntu)"]
+  },
 ];
-
 export const education: Education[] = [{ credential: l("Bachelor's Degree · Software Engineering", "បរិញ្ញាបត្រ · វិស្វកម្មសូហ្វវែរ"), institution: "BELTEI International University | BIU", period: l("2026–Present · 3rd Year", "២០២៦–បច្ចុប្បន្ន · ឆ្នាំទី៣") }, { credential: l("Associate Degree · Web Programming", "បរិញ្ញាបត្ររង · ការសរសេរកម្មវិធីវេប"), institution: "Passerelles numériques Cambodia | PNC", period: l("2024–2026 · Graduated", "២០២៤–២០២៦ · បានបញ្ចប់ការសិក្សា") }, { credential: l("Baccalaureate (Bac II) · High School Diploma", "បាក់ឌុប (Bac II) · សញ្ញាបត្រមធ្យមសិក្សាទុតិយភូមិ"), institution: "Pouk General and Technical High School", period: l("2020–2023", "២០២០–២០២៣") }];
 export const languages = [{ language: l("Khmer", "ភាសាខ្មែរ"), level: l("Mother tongue", "ភាសាកំណើត") }, { language: l("English", "ភាសាអង់គ្លេស"), level: l("Intermediate", "មធ្យម") }];
 export const workshops = [l("Project Management", "ការគ្រប់គ្រងគម្រោង"), l("Data Analytics", "វិភាគទិន្នន័យ"), l("Product Ownership", "ភាពជាម្ចាស់ផលិតផល"), l("UX/UI Design", "រចនា UX/UI"), l("Agile collaboration", "ការសហការតាម Agile")];

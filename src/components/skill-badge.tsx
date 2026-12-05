@@ -3,6 +3,8 @@ import { FaAws, FaChartColumn, FaDatabase } from "react-icons/fa6";
 import { VscVscode } from "react-icons/vsc";
 import {
   SiBootstrap,
+  SiTypescript,
+  SiComposer,
   SiChartdotjs,
   SiCloudflare,
   SiCss,
@@ -47,6 +49,8 @@ import { Code2 } from "lucide-react";
 type IconDefinition = { icon: IconType; color: string };
 
 const iconMap: Record<string, IconDefinition> = {
+  TypeScript: { icon: SiTypescript, color: "#3178C6" },
+  Composer: { icon: SiComposer, color: "#885630" },
   "Next.js": { icon: SiNextdotjs, color: "var(--tech-ink)" },
   "Java Spring Boot": { icon: SiSpringboot, color: "#6DB33F" },
   PostgreSQL: { icon: SiPostgresql, color: "#4169E1" },

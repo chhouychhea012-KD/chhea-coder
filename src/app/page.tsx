@@ -2,14 +2,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect } from "react";
-import { ArrowDown, ArrowUpRight, BriefcaseBusiness, CalendarDays, ChevronRight, Code2, Github, GraduationCap, Linkedin, MapPin, Sparkles, Zap } from "lucide-react";
+import { ArrowDown, ArrowUpRight, CalendarDays, ChevronRight, Code2, Github, GraduationCap, Linkedin, MapPin, Sparkles, Zap } from "lucide-react";
 import { ContactPanel } from "@/components/contact-panel";
 import { ProjectExplorer } from "@/components/project-explorer";
-import { SkillBadge } from "@/components/skill-badge";
+import { ExperienceOverview } from "@/components/experience-overview";
 import { AboutOverview } from "@/components/about-overview";
 import { SkillsOverview } from "@/components/skills-overview";
 import { HeroHeadline } from "@/components/hero-headline";
-import { education, experiences, languages, profile, projects, text, ui, workshops } from "@/data/portfolio";
+import { education, languages, profile, projects, text, ui, workshops } from "@/data/portfolio";
 import { useLanguage } from "@/components/language-provider";
 import { sectionHref, type PortfolioSection } from "@/lib/routes";
 
@@ -73,8 +73,8 @@ export default function HomePage({ section = "home" }: { section?: PortfolioSect
     </div></section>
 
     <section id="experience" className="section experience-section"><div className="container">
-      <SectionIntro eyebrow={ui(language, "04 / EXPERIENCE", "០៤ / បទពិសោធន៍")} title={ui(language, "Where I've put my skills to work.", "កន្លែងដែលខ្ញុំបានយកជំនាញទៅប្រើក្នុងការងារ។")} subtitle={ui(language, "A practical mix of software delivery, systems thinking, and real team collaboration.", "រួមបញ្ចូលការអភិវឌ្ឍ និងដាក់ឱ្យប្រើកម្មវិធី ការគិតជាប្រព័ន្ធ និងការសហការជាក្រុមជាក់ស្តែង។")} />
-      <div className="experience-layout"><div className="experience-timeline">{experiences.map((experience, index) => <article key={experience.organization} className="experience-entry"><div className="timeline-symbol"><BriefcaseBusiness size={18}/></div><div className="experience-card"><div className="experience-overline"><span>{ui(language, "ROLE", "តួនាទី")} {String(index + 1).padStart(2,"0")}</span><span>{t(experience.period)}</span></div><h3>{t(experience.role)}</h3><h4>{experience.organization}</h4><p>{t(experience.description)}</p><ul>{experience.points[language].map(x => <li key={x}>{x}</li>)}</ul><div className="tech-tags">{experience.technologies.map(t => <span key={t}><SkillBadge name={t}/>{t}</span>)}</div></div></article>)}</div><aside className="experience-aside"><div className="aside-top"><span>{ui(language, "WORK PHILOSOPHY", "គោលការណ៍ការងារ")}</span><Sparkles size={25}/></div><h3>{ui(language, "Start with the problem. Finish with something people can use.", "ចាប់ផ្តើមពីការយល់បញ្ហា ហើយបញ្ចប់ដោយដំណោះស្រាយដែលមនុស្សអាចប្រើបាន។")}</h3><p>{ui(language, "I pair clean implementation with a practical understanding of what users and teams need.", "ខ្ញុំអនុវត្តការងារប្រកបដោយរបៀបរៀបរយ ដោយផ្អែកលើការយល់ដឹងជាក់ស្តែងអំពីតម្រូវការរបស់អ្នកប្រើប្រាស់ និងក្រុមការងារ។")}</p></aside></div>
+      <SectionIntro eyebrow={ui(language, "04 / EXPERIENCE", "០៤ / បទពិសោធន៍")} title={ui(language, "Where I've put my skills to work.", "កន្លែងដែលខ្ញុំបានយកជំនាញទៅប្រើក្នុងការងារ។")} subtitle={ui(language, "Building business systems, delivering projects and supporting the next generation.", "បង្កើតប្រព័ន្ធអាជីវកម្ម អនុវត្តគម្រោង និងគាំទ្រអ្នកអភិវឌ្ឍន៍ជំនាន់ក្រោយ។")} />
+      <ExperienceOverview language={language} />
     </div></section>
 
     <section id="education" className="section education-section"><div className="container">
