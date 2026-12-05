@@ -2,14 +2,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect } from "react";
-import { ArrowDown, ArrowUpRight, CalendarDays, ChevronRight, Code2, Github, GraduationCap, Linkedin, MapPin, Sparkles, Zap } from "lucide-react";
+import { ArrowDown, ArrowUpRight, ChevronRight, Code2, Github, Linkedin, MapPin, Zap } from "lucide-react";
 import { ContactPanel } from "@/components/contact-panel";
 import { ProjectExplorer } from "@/components/project-explorer";
+import { EducationOverview } from "@/components/education-overview";
 import { ExperienceOverview } from "@/components/experience-overview";
 import { AboutOverview } from "@/components/about-overview";
 import { SkillsOverview } from "@/components/skills-overview";
 import { HeroHeadline } from "@/components/hero-headline";
-import { education, languages, profile, projects, text, ui, workshops } from "@/data/portfolio";
+import { profile, projects, text, ui } from "@/data/portfolio";
 import { useLanguage } from "@/components/language-provider";
 import { sectionHref, type PortfolioSection } from "@/lib/routes";
 
@@ -78,8 +79,8 @@ export default function HomePage({ section = "home" }: { section?: PortfolioSect
     </div></section>
 
     <section id="education" className="section education-section"><div className="container">
-      <SectionIntro eyebrow={ui(language, "05 / LEARNING", "០៥ / ការសិក្សា")} title={ui(language, "Always learning. Always building.", "រៀនជានិច្ច និងបង្កើតជានិច្ច។")} subtitle={ui(language, "Education, training, and curiosity are an important part of my development journey.", "ការអប់រំ ការបណ្តុះបណ្តាល និងការចង់ដឹងចង់ឃើញ គឺជាផ្នែកសំខាន់នៃដំណើរអភិវឌ្ឍន៍របស់ខ្ញុំ។")} />
-      <div className="education-layout"><div className="education-panel"><div className="subsection-heading"><GraduationCap size={22}/><h3>{ui(language, "Education", "ការអប់រំ")}</h3></div>{education.map(e => <article className="education-item" key={e.institution}><span><CalendarDays size={15}/>{t(e.period)}</span><h4>{t(e.credential)}</h4><p>{e.institution}</p></article>)}</div><div className="education-panel"><div className="subsection-heading"><Sparkles size={22}/><h3>{ui(language, "Learning & Workshops", "ការរៀន និងសិក្ខាសាលា")}</h3></div><p>{ui(language, "Practical learning in product thinking, teamwork and design.", "ការរៀនអនុវត្តអំពីការគិតបង្កើតផលិតផល ការងារជាក្រុម និងការរចនា។")}</p><div className="workshop-tags">{workshops.map(w => <span key={t(w)}>{t(w)}</span>)}</div><div className="language-list"><span>{ui(language, "LANGUAGES", "ភាសា")}</span>{languages.map(item => <div key={t(item.language)}><strong>{t(item.language)}</strong><small>{t(item.level)}</small></div>)}</div></div></div>
+      <SectionIntro eyebrow={ui(language, "05 / LEARNING", "០៥ / ការសិក្សា")} title={ui(language, "Always learning. Always building.", "រៀនជានិច្ច និងបង្កើតជានិច្ច។")} />
+      <EducationOverview language={language} />
     </div></section>
 
     <section id="contact" className="section contact-section"><div className="container"><ContactPanel /></div></section>

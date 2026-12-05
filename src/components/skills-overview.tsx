@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type CSSProperties } from "react";
-import { ChartNoAxesCombined, Code2, Database, Layers3, ServerCog, Workflow } from "lucide-react";
+import { ChartNoAxesCombined, Cloud, Code2, Database, Layers3, ServerCog, Workflow } from "lucide-react";
 import type { Language } from "@/components/language-provider";
 import { SkillBadge } from "@/components/skill-badge";
 import { SkillRatings } from "@/components/skill-ratings";
@@ -27,7 +27,15 @@ export function SkillsOverview({ language }: { language: Language }) {
   const id = useId();
   const visibleGroups = skillGroups.map((group, index) => ({
     ...group,
-    Icon: groupIcons[index] ?? Code2,
+    title: index === 2 && active === "database"
+      ? { en: "Databases", km: "មូលដ្ឋានទិន្នន័យ" }
+      : index === 2 && active === "devops" ? { en: "DevOps", km: "DevOps" } : group.title,
+    description: index === 2 && active === "database"
+      ? { en: "Data storage and managed services", km: "ការផ្ទុកទិន្នន័យ និងសេវាគ្រប់គ្រង" }
+      : index === 2 && active === "devops"
+        ? { en: "Cloud infrastructure and deployment", km: "ហេដ្ឋារចនាសម្ព័ន្ធ Cloud និងការដាក់ឱ្យប្រើប្រាស់" }
+        : group.description,
+    Icon: index === 2 && active === "devops" ? Cloud : groupIcons[index] ?? Code2,
     branches: (group.branches ?? []).filter(branch => {
       const category = branch.category ?? groupCategories[index];
       return active === "all" || (active === "fullstack" ? category !== "tools" : category === active);

@@ -1,0 +1,50 @@
+.journey { margin-top: 26px; }
+.intro { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 30px; align-items: center; }
+.schoolPhoto { margin: 0; min-width: 0; }
+.schoolPhoto img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.schoolPhoto figcaption { margin-top: 9px; color: var(--muted); font-size: 10px; line-height: 1.8; }
+.achievement { min-width: 0; }
+.eyebrow { color: var(--blue); font-size: 10px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; line-height: 1.8; }
+.result { display: flex; align-items: center; gap: 18px; margin: 18px 0; }
+.grade { flex: none; display: grid; place-content: center; width: 76px; height: 86px; border: 1px solid var(--route-line); border-radius: 16px 16px 26px 26px; color: var(--blue); background: color-mix(in srgb, var(--blue) 6%, var(--bg)); text-align: center; }
+.grade span { font-size: 10px; line-height: 1.8; }
+.grade strong { font-size: 38px; font-weight: 650; line-height: 1.1; }
+.result h5 { margin: 0 0 5px; font-size: 22px; font-weight: 600; line-height: 1.5; letter-spacing: -.02em; }
+.result > div > span { color: var(--muted); font-size: 11px; line-height: 1.8; }
+.journey .description { font-size: 13px; color: var(--text); line-height: 1.85; margin: 0; }
+.journey .reflection { font-size: 12px; color: var(--muted); line-height: 1.85; margin: 12px 0 0; }
+.preparation { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 24px; }
+.preparation > h5 { font-size: 12px; font-weight: 600; color: var(--muted); margin: 0 0 22px; line-height: 1.8; }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; list-style: none; padding: 0; margin: 0; }
+.steps > li { min-width: 0; position: relative; }
+.steps > li:not(:last-child)::before { content: ""; position: absolute; top: 22px; left: 22px; width: calc(100% + 20px); border-top: 1px solid var(--route-line); }
+.steps > li:not(:last-child)::after { content: ""; position: absolute; top: 19px; right: 16px; width: 7px; height: 7px; border-top: 1px solid var(--blue); border-right: 1px solid var(--blue); transform: rotate(45deg); }
+.node { position: relative; z-index: 1; display: grid; place-items: center; width: 45px; height: 45px; border: 1px solid var(--route-line); border-radius: 50%; color: var(--blue); background: var(--bg); box-shadow: 0 0 0 5px var(--bg); }
+.node span { position: absolute; right: -6px; bottom: -3px; background: var(--bg); color: var(--blue); font-size: 8px; font-weight: 650; padding: 1px 3px; }
+.steps > li:last-child .node { color: var(--bg); background: var(--blue); }
+.stepCopy h6 { margin: 15px 0 7px; font-size: 14px; font-weight: 600; line-height: 1.8; }
+.journey .stepCopy p { color: var(--muted); font-size: 11px; line-height: 1.85; margin: 0; }
+.outcome { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 24px; padding: 15px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 12px; line-height: 1.8; }
+.outcome svg { color: var(--blue); flex: none; }
+.outcome span { color: var(--muted); }
+.outcome strong { margin-left: auto; color: var(--blue); font-weight: 600; }
+@media (max-width: 1050px) {
+  .intro { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .schoolPhoto { max-width: 230px; }
+}
+@media (max-width: 800px) {
+  .steps { grid-template-columns: 1fr; gap: 0; }
+  .steps > li { display: grid; grid-template-columns: 45px minmax(0, 1fr); gap: 18px; padding-bottom: 24px; }
+  .steps > li:last-child { padding-bottom: 0; }
+  .steps > li:not(:last-child)::before { top: 45px; bottom: 0; left: 22px; width: 0; border-top: 0; border-left: 1px solid var(--route-line); }
+  .steps > li:not(:last-child)::after { top: auto; bottom: 10px; left: 19px; right: auto; transform: rotate(135deg); }
+  .stepCopy h6 { margin: 0 0 5px; }
+  .journey .stepCopy p { font-size: 12px; }
+}
+@media (max-width: 540px) {
+  .schoolPhoto { max-width: 260px; }
+  .result { gap: 12px; }
+  .result h5 { font-size: 20px; }
+  .grade { width: 64px; height: 78px; }
+  .outcome strong { margin-left: 32px; }
+}
