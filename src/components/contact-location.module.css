@@ -1,0 +1,39 @@
+.location { margin-top: 32px; text-align: left; }
+.header { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 24px; }
+.eyebrow { display: flex; align-items: center; gap: 8px; color: var(--blue); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.header h3 { margin: 12px 0 0; font-size: clamp(24px, 3vw, 34px); line-height: 1.4; font-weight: 600; letter-spacing: -.035em; color: var(--text); }
+.directions { display: inline-flex; align-items: center; gap: 9px; flex: none; min-height: 44px; padding: 10px 0; color: var(--blue); font-size: 12px; font-weight: 600; line-height: 1.6; }
+.mapSlot { min-width: 0; min-height: 560px; background: #edf1f8; }
+.placeholder { min-height: 560px; display: grid; place-items: center; color: #53647c; font-size: 13px; }
+.viewport { height: 560px; width: 100%; position: relative; isolation: isolate; overflow: hidden; color-scheme: light; background: #edf1f8; }
+.viewport:fullscreen { height: 100vh; width: 100vw; border-radius: 0; }
+.mapCanvas { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; background: #edf1f8; font-family: inherit; }
+.mapToolbar { position: absolute; top: 14px; left: 14px; z-index: 500; display: flex; gap: 6px; }
+.mapToolbar button, .zoomControls button { border: 1px solid #dce3ef; background: #fff; color: #243653; box-shadow: 0 3px 12px #21385914; display: inline-flex; justify-content: center; align-items: center; gap: 7px; min-height: 42px; min-width: 42px; font-size: 12px; font-weight: 600; }
+.mapToolbar button { padding: 9px 12px; border-radius: 24px; }
+.mapToolbar button:last-child { padding: 9px; }
+.mapToolbar button:hover, .zoomControls button:hover { background: #edf2ff; }
+.zoomControls { position: absolute; top: 73px; right: 14px; z-index: 500; display: grid; gap: 6px; }
+.zoomControls button { border-radius: 12px; }
+.zoomControls button:disabled { color: #97a3b4; cursor: default; }
+.mapHint { position: absolute; left: 14px; bottom: 33px; z-index: 500; max-width: calc(100% - 28px); padding: 8px 12px; color: #344567; background: #fffffff0; border: 1px solid #dce3ef; border-radius: 20px; font-size: 10px; line-height: 1.6; pointer-events: none; }
+.pin { display: grid; place-items: center; border: 0; background: transparent; }
+.pin span { display: grid; place-items: center; width: 42px; height: 42px; border: 3px solid #fff; border-radius: 50% 50% 50% 8px; transform: rotate(-45deg); background: #315ce8; box-shadow: 0 3px 14px #18378959; font-size: 0; }
+.pin span::after { content: "PNC"; transform: rotate(45deg); color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .02em; }
+.pin:focus-visible { outline: 3px solid #315ce8; outline-offset: 5px; border-radius: 50%; }
+.popupContent { color: #18263f; font-family: Inter, Arial, sans-serif; font-size: 12px; line-height: 1.6; padding: 3px 0; }
+.popupContent strong { font-size: 13px; font-weight: 650; }
+.popupContent p { margin: 7px 0 12px; color: #53647c; font-size: 11px; }
+.popupContent a { color: #315ce8; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.mapError { position: absolute; z-index: 600; left: 14px; right: 68px; top: 70px; display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid #e8d7b5; border-radius: 10px; background: #fff9ee; color: #614512; font-size: 11px; line-height: 1.6; }
+.mapError button { display: flex; align-items: center; gap: 5px; flex: none; padding: 7px; border: 1px solid #d8bf92; background: #fff; color: #614512; border-radius: 6px; }
+
+@media (max-width: 560px) {
+  .header { align-items: start; flex-direction: column; gap: 17px; }
+  .mapSlot, .placeholder { min-height: 440px; }
+  .viewport { height: 440px; }
+  .mapToolbar { left: 10px; top: 10px; gap: 4px; }
+  .mapToolbar button { padding: 8px 10px; font-size: 11px; }
+  .zoomControls { right: 10px; }
+  .mapError { left: 10px; right: 60px; flex-direction: column; align-items: start; }
+}

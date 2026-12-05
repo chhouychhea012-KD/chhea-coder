@@ -39,7 +39,7 @@ export default function HomePage({ section = "home" }: { section?: PortfolioSect
             <Link href={sectionHref("contact", language)} className="button button-secondary">{language === "en" ? "Let's Connect" : "ទំនាក់ទំនង"} <ChevronRight size={18} aria-hidden="true" /></Link>
           </div>
           <div className="hero-social-row"><span>{ui(language, "FIND ME ON", "ស្វែងរកខ្ញុំតាម")}</span>
-            <a href="https://github.com/Chhea012" target="_blank" rel="noopener noreferrer" aria-label={ui(language, "Chhea on GitHub", "GitHub របស់ Chhea")}><Github size={18} /></a>
+            <a href="https://github.com/chhouychhea012-KD" target="_blank" rel="noopener noreferrer" aria-label={ui(language, "Chhea on GitHub", "GitHub របស់ Chhea")}><Github size={18} /></a>
             <a href="https://www.linkedin.com/in/chhea-chhouy-337667374/" target="_blank" rel="noopener noreferrer" aria-label={ui(language, "Chhea on LinkedIn", "LinkedIn របស់ Chhea")}><Linkedin size={18} /></a>
             <span className="hero-social-divider" /><span className="hero-location"><MapPin size={14} /> {ui(language, "Phnom Penh", "ភ្នំពេញ")}</span>
           </div>
