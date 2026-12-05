@@ -1,13 +1,14 @@
 "use client";
 
 import { useId, useState, type CSSProperties } from "react";
-import { Code2, Database, Layers3, ServerCog, Workflow } from "lucide-react";
+import { ChartNoAxesCombined, Code2, Database, Layers3, ServerCog, Workflow } from "lucide-react";
 import type { Language } from "@/components/language-provider";
 import { SkillBadge } from "@/components/skill-badge";
+import { SkillRatings } from "@/components/skill-ratings";
 import { skillGroups, text, ui, type SkillCategory } from "@/data/portfolio";
 import styles from "./skills-overview.module.css";
 
-type SkillFilter = "all" | "fullstack" | SkillCategory;
+type SkillFilter = "all" | "fullstack" | "ratings" | SkillCategory;
 const filters: { value: SkillFilter; en: string; km: string }[] = [
   { value: "all", en: "All", km: "ទាំងអស់" },
   { value: "fullstack", en: "Full stack", km: "Full stack" },
@@ -16,6 +17,7 @@ const filters: { value: SkillFilter; en: string; km: string }[] = [
   { value: "database", en: "Databases", km: "មូលដ្ឋានទិន្នន័យ" },
   { value: "devops", en: "DevOps", km: "DevOps" },
   { value: "tools", en: "Tools", km: "ឧបករណ៍" },
+  { value: "ratings", en: "Skill ratings", km: "កម្រិតជំនាញ" },
 ];
 const groupIcons = [Code2, ServerCog, Database, Workflow];
 const groupCategories: SkillCategory[] = ["frontend", "backend", "database", "tools"];
@@ -40,15 +42,17 @@ export function SkillsOverview({ language }: { language: Language }) {
           {filters.map(filter => (
             <button key={filter.value} type="button" className={styles.filter} aria-pressed={active === filter.value} aria-controls={id + "-results"} onClick={() => setActive(filter.value)}>
               {filter.value === "fullstack" && <Layers3 size={15} aria-hidden="true" />}
+              {filter.value === "ratings" && <ChartNoAxesCombined size={15} aria-hidden="true" />}
               {ui(language, filter.en, filter.km)}
             </button>
           ))}
         </div>
         <p className={styles.summary} role="status" aria-live="polite" aria-atomic="true">
-          {ui(language, count + " technologies · " + visibleGroups.length + (visibleGroups.length === 1 ? " area" : " areas"), "បច្ចេកវិទ្យា " + count + " · ផ្នែក " + visibleGroups.length)}
+          {active === "ratings" ? ui(language, "6 skill areas", "ជំនាញ ៦ ផ្នែក") : ui(language, count + " technologies · " + visibleGroups.length + (visibleGroups.length === 1 ? " area" : " areas"), "បច្ចេកវិទ្យា " + count + " · ផ្នែក " + visibleGroups.length)}
         </p>
       </div>
       <div id={id + "-results"}>
+        {active === "ratings" && <SkillRatings language={language} />}
         {visibleGroups.map(({ Icon, ...group }) => (
           <article className={styles.diagram} key={group.number} aria-labelledby={id + "-" + group.number}>
             <div className={styles.root}>

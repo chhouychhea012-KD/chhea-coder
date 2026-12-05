@@ -2,13 +2,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect } from "react";
-import { ArrowDown, ArrowUpRight, BriefcaseBusiness, CalendarDays, ChevronRight, Code2, Download, Github, GraduationCap, Linkedin, MapPin, Sparkles, Terminal, Workflow, Zap } from "lucide-react";
+import { ArrowDown, ArrowUpRight, BriefcaseBusiness, CalendarDays, ChevronRight, Code2, Github, GraduationCap, Linkedin, MapPin, Sparkles, Zap } from "lucide-react";
 import { ContactPanel } from "@/components/contact-panel";
 import { ProjectExplorer } from "@/components/project-explorer";
 import { SkillBadge } from "@/components/skill-badge";
+import { AboutOverview } from "@/components/about-overview";
 import { SkillsOverview } from "@/components/skills-overview";
 import { HeroHeadline } from "@/components/hero-headline";
-import { education, experiences, languages, profile, projects, text, ui, values, workshops } from "@/data/portfolio";
+import { education, experiences, languages, profile, projects, text, ui, workshops } from "@/data/portfolio";
 import { useLanguage } from "@/components/language-provider";
 import { sectionHref, type PortfolioSection } from "@/lib/routes";
 
@@ -57,11 +58,8 @@ export default function HomePage({ section = "home" }: { section?: PortfolioSect
     </section>
 
     <section id="about" className="section about-section"><div className="container">
-      <SectionIntro eyebrow={language === "en" ? "01 / ABOUT ME" : "01 / អំពីខ្ញុំ"} title={language === "en" ? "A developer with a builder's mindset." : "អ្នកអភិវឌ្ឍន៍ដែលគិតបែបអ្នកសាងសង់។"} subtitle={language === "en" ? "I enjoy turning practical requirements into experiences that are useful, maintainable, and enjoyable." : "ខ្ញុំចូលចិត្តបម្លែងតម្រូវការជាក់ស្តែងទៅជាបទពិសោធន៍ដែលមានប្រយោជន៍ និងងាយថែទាំ។"} />
-      <div className="about-layout"><div className="about-body"><p className="large-copy">{t(profile.about)}</p><p>{t(profile.aboutSecondary)}</p>
-        <div className="about-actions"><a className="text-link" href={profile.resumeUrl} target="_blank" rel="noopener noreferrer"><Download size={17} /> {ui(language, "View CV", "មើល CV")} <ArrowUpRight size={15} /></a><a className="text-link" href={profile.resumeUrl} download><Download size={17} /> {ui(language, "Download CV", "ទាញយក CV")}</a><span className="about-geo"><MapPin size={16} /> {ui(language, "Phnom Penh, Cambodia", "ភ្នំពេញ ប្រទេសកម្ពុជា")}</span></div>
-        <div className="about-stats"><div><strong>1+</strong><span>{ui(language, "Year professional experience", "ឆ្នាំនៃបទពិសោធន៍វិជ្ជាជីវៈ")}</span></div><div><strong>8</strong><span>{ui(language, "Documented project stories", "គម្រោងដែលបានកត់ត្រា")}</span></div><div><strong>02</strong><span>{ui(language, "Professional roles", "តួនាទីវិជ្ជាជីវៈ")}</span></div></div>
-      </div><div className="values-grid">{values.map((value, i) => <article className="value-card" key={value.index}><div className="value-card-top"><span>{value.index}</span>{i === 0 ? <Workflow size={21} /> : i === 1 ? <Sparkles size={21} /> : <Terminal size={21} />}</div><h3>{t(value.title)}</h3><p>{t(value.description)}</p></article>)}</div></div>
+      <SectionIntro eyebrow={ui(language, "01 / ABOUT ME", "០១ / អំពីខ្ញុំ")} title={ui(language, "From ideas to useful software.", "ពីគំនិតទៅជាកម្មវិធីមានប្រយោជន៍។")} />
+      <AboutOverview language={language} />
     </div></section>
 
     <section id="skills" className="section skills-section"><div className="container">
